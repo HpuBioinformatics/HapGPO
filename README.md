@@ -1,4 +1,4 @@
-# GMPPO
+# HapGPO
 
 **Phased Diploid *de novo* Genome Assembly via Dual-Branch Graph-Mamba and Proximal Policy Optimization**
 
@@ -9,7 +9,7 @@
 
 ## Overview
 
-**GMPPO** is a deep learning and reinforcement learning framework for phased diploid *de novo* genome assembly from PacBio HiFi reads and trio k-mer data. It combines heterogeneous graph representation learning with sequential decision-making to resolve complex assembly graphs into accurate maternal and paternal haplotypes:
+**HapGPO** is a deep learning and reinforcement learning framework for phased diploid *de novo* genome assembly from PacBio HiFi reads and trio k-mer data. It combines heterogeneous graph representation learning with sequential decision-making to resolve complex assembly graphs into accurate maternal and paternal haplotypes:
 
 1. **Trio-Aware Unitig Graph Construction (`data_gen/`)**: Converts `hifiasm` unitig graphs and parental `yak` k-mer databases into scale-invariant, ML-ready DGL/NetworkX assembly graphs.
 2. **Decoupled Dual-Branch Edge Scoring & Pruning (`training/`)**: Uses `GAMModel` with two parameter-independent branches:
@@ -32,20 +32,20 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
-This creates the `gmppo` Conda environment from `environment.yml` and compiles external bioinformatics tools (`hifiasm`, `yak`, `PBSIM3`) into `vendor/`.
+This creates the `HapGPO` Conda environment from `environment.yml` and compiles external bioinformatics tools (`hifiasm`, `yak`, `PBSIM3`) into `vendor/`.
 
 ### Option 2: Manual Setup
 
 ```bash
 # 1. Create and activate the Conda environment
 conda env create -f environment.yml
-conda activate gmppo
+conda activate HapGPO
 
 # 2. Compile external bioinformatics tools into vendor/
 python install_tools.py
 ```
 
-For detailed instructions and troubleshooting, see [GMPPO_installation.md](GMPPO_installation.md).
+For detailed instructions and troubleshooting, see [HapGPO_installation.md](HapGPO_installation.md).
 
 ## Pre-trained Model Weights
 
@@ -65,9 +65,9 @@ Pre-trained weights are included in `model_weights/` so you can run diploid geno
 Run the complete pipeline (`yak` -> `hifiasm` -> graph construction -> dual-branch scoring -> PPO decoding) from raw reads:
 
 ```bash
-conda activate gmppo
+conda activate HapGPO
 
-python GMPPO.py \
+python HapGPO.py \
     --reads /path/to/child_hifi/*.fastq.gz \
     --pat_reads /path/to/paternal/*.fastq.gz \
     --mat_reads /path/to/maternal/*.fastq.gz \
@@ -81,14 +81,14 @@ If you already have `hifiasm` GFA / `yak` outputs or a pre-built dataset directo
 
 ```bash
 # Reuse existing hifiasm GFA and parental yak files
-python GMPPO.py \
+python HapGPO.py \
     --hifiasm_dir /path/to/hifiasm_out \
     --out /path/to/output_dir \
     --sample sample_name \
     --device cuda:0
 
 # Run decoding directly on a pre-built dataset directory
-python GMPPO.py \
+python HapGPO.py \
     --dataset_dir /path/to/dataset \
     --skip_graph_build \
     --out /path/to/output_dir \
@@ -114,7 +114,7 @@ python training/train.py \
     --data_config configs/GMP_Simulation.yml \
     --hyper_config configs/config.yml \
     --device cuda:0 \
-    --run_name gmppo_gam_run \
+    --run_name HapGPO_gam_run \
     --wandb your_wandb_project
 ```
 
@@ -141,8 +141,8 @@ python decoding/GMP_Train_PPO.py --help
 ## Project Structure
 
 ```
-GMPPO/
-├── GMPPO.py                       # End-to-end diploid genome assembly entry point
+HapGPO/
+├── HapGPO.py                       # End-to-end diploid genome assembly entry point
 ├── data_gen/                      # Unitig graph generation and pruning
 │   ├── GMP_Unitig_Produced.py
 │   └── GMP_Unitig_Pruning.py
@@ -172,7 +172,7 @@ GMPPO/
 ├── environment.yml                # Unified Conda environment (CUDA GPU)
 ├── setup.sh                       # Automated environment & tool setup script
 ├── install_tools.py               # External bioinformatics tool compiler
-├── GMPPO_installation.md          # Detailed installation & troubleshooting guide
+├── HapGPO_installation.md          # Detailed installation & troubleshooting guide
 └── LICENSE                        # MIT License
 ```
 
@@ -195,12 +195,12 @@ When using `python install_tools.py`, external binaries are placed under `vendor
 
 ## Citation
 
-If you use GMPPO in your research, please cite:
+If you use HapGPO in your research, please cite:
 
 ```bibtex
-@article{gmppo2026,
-  title={GMPPO: Phased Diploid de novo Genome Assembly via Dual-Branch Graph-Mamba and Proximal Policy Optimization},
-  author={GMPPO Authors},
+@article{HapGPO2026,
+  title={HapGPO: Phased Diploid de novo Genome Assembly via Dual-Branch Graph-Mamba and Proximal Policy Optimization},
+  author={HapGPO Authors},
   year={2026},
   note={Manuscript in preparation}
 }
