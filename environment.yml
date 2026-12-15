@@ -1,4 +1,4 @@
-name: gmppo
+name: HapGPO
 channels:
   - conda-forge
   - bioconda
