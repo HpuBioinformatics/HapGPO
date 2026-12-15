@@ -1,0 +1,65 @@
+decoding:
+  num_decoding_paths: 1
+  decode_with_labels: False
+  load_checkpoint: True
+  num_threads: 32
+  B: 1
+  len_threshold: 500000
+  strategy: greedy
+  cut_edge_thr: 1.0
+
+training:
+  seed: 1
+  num_epochs: 400
+
+  # ---------------- 双分支骨干网络维度 ----------------
+  node_features: 4               # 对应 [pe_in, pe_out, support, read_length]
+  edge_features: 4               # 对应 [overlap_length_norm, prefix_length_ratio, ol_rel_out, ol_rel_in]
+  num_gnn_layers: 4              # Score 分支 Line-GATv2 保持 4 层浅层防过平滑
+  hidden_features: 128           # 强烈建议 128（原 512 在双分支+线图+Mamba 下极易 OOM）
+  hidden_edge_features: 16       # 保留以兼容原签名
+  hidden_edge_scores: 64
+  nb_pos_enc: 0
+  nr_classes: 1
+  norm: 'layer'                  # 新架构内部统一使用 LayerNorm
+  dropout: 0.15
+  pred_dropout: 0.0
+
+  # ---------------- 双分支独立优化器与调度器 ----------------
+  lr: 0.001
+  lr_score: 0.001
+  lr_cut: 0.001
+  patience: 10
+  decay: 0.5
+  
+
+  # ---------------- 差异化损失函数超参 (DualTaskSymmetryLoss) ----------------
+  sym_alpha: 0.1                 # 正反图预测对称一致性权重
+  ranking_weight: 0.2            # Score 分支：分叉点 Margin Ranking Loss 权重
+  ranking_margin: 1.0            # Score 分支：错误边与正确边 logit 最小间隔
+  focal_alpha: 0.85
+  focal_gamma: 1.5
+  tversky_alpha: 0.35
+  tversky_beta: 0.65
+  tversky_weight: 0.8
+  # ---------------- 子图划分与显存控制 ----------------
+  # 24GB 显存建议 30000；40GB/80GB 显存可设为 40000
+  num_nodes_per_cluster: 35000
+  npc_lower_bound: 1
+  npc_upper_bound: 1
+  k_extra_hops: 2                # 为分块边界提供 2 跳上下文，训练与推理保持一致
+
+  # ---------------- 保留原配置兼容字段 ----------------
+  sym_loss_constant: 0.01
+  aux_loss_constant: 0.001
+  margin: 1
+  strand_change_head: False
+  strand_change_alpha: 0.1
+  mask_frac_low: 80
+  mask_frac_high: 100
+  wandb_mode: 'offline'
+
+paths:
+  minigraph_path: 'minigraph'
+  paftools_path: 'paftools.js'
+  yak_path: 'yak'

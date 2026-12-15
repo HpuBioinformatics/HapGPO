@@ -1,0 +1,32 @@
+paths:
+  minigraph_path: minigraph
+  paftools_path: paftools.js
+  yak_path: yak
+ppo:
+  gt_score: score
+  c_t: 0.5
+  c_b: 0.95
+  flip_score: false
+  min_component_size: 25
+  min_walk_length: 100000
+  min_path_length: 25
+  beam_width: 5
+  beam_intermediate: true
+  sample_by_score: false
+  sample_size: 100
+  mark_as_visited: 2-hop
+  alpha: 1.0e-05
+  beta: 3
+  gamma: 25
+  thr_graphic: 0.1
+  walk_algorithm: ppo
+  ablation_variant: PPO
+  ppo_mode: guided_beam
+  lambda_ppo: 4.5
+  lambda_cl: 5.0
+  lambda_mamba: 5.0
+  beta_d_multiplier: 1.5
+  ablation_seed: 42
+  ppo_weights: model_weights/ppo_bippo_32g_agent.zip
+  ppo_max_degree_file: model_weights/max_out_degree.txt
+  mamba_weights: model_weights/path_mamba_ic002_trained.pt
